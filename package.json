@@ -1,0 +1,159 @@
+{
+  "name": "scoped-build-runner",
+  "displayName": "Scoped Build Runner",
+  "description": "Run build_runner build/watch scoped to a single Dart file or folder",
+  "version": "0.1.0",
+  "publisher": "app-ahoi-gmbh",
+  "homepage": "https://www.app-ahoi.com",
+  "author": {
+    "name": "App Ahoi GmbH"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/App-Ahoi/scoped-build-runner"
+  },
+  "bugs": {
+    "url": "https://github.com/App-Ahoi/scoped-build-runner/issues"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "dart",
+    "flutter",
+    "build_runner",
+    "code-generation",
+    "codegen",
+    "freezed",
+    "json_serializable",
+    "build",
+    "watch",
+    "fvm",
+    "dart-build-runner"
+  ],
+  "galleryBanner": {
+    "color": "#1A1A2E",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "workspaceContains:**/pubspec.yaml"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "scopedBuildRunner.run",
+        "title": "Run build_runner"
+      },
+      {
+        "command": "scopedBuildRunner.watch",
+        "title": "Watch build_runner"
+      },
+      {
+        "command": "scopedBuildRunner.runAll",
+        "title": "Run build_runner (full project)"
+      },
+      {
+        "command": "scopedBuildRunner.goToPartFile",
+        "title": "Go to generated part file"
+      },
+      {
+        "command": "scopedBuildRunner.deleteGenerated",
+        "title": "Delete generated files"
+      },
+      {
+        "command": "scopedBuildRunner.stopWatch",
+        "title": "Stop build_runner watch"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "scopedBuildRunner.run",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b",
+        "when": "resourceExtname == .dart"
+      },
+      {
+        "command": "scopedBuildRunner.watch",
+        "key": "ctrl+alt+w",
+        "mac": "cmd+alt+w",
+        "when": "resourceExtname == .dart"
+      }
+    ],
+    "configuration": {
+      "title": "Scoped Build Runner",
+      "properties": {
+        "scopedBuildRunner.useFvm": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use fvm to run dart commands"
+        },
+        "scopedBuildRunner.deleteConflictingOutputs": {
+          "type": "boolean",
+          "default": true,
+          "description": "Pass --delete-conflicting-outputs to build_runner build"
+        },
+        "scopedBuildRunner.showGoToPartFile": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show 'Go to generated part file' in the explorer context menu"
+        },
+        "scopedBuildRunner.showDeleteGenerated": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show 'Delete generated files' in the explorer context menu"
+        }
+      }
+    },
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "scopedBuildRunner.run",
+          "when": "resourceExtname == .dart",
+          "group": "2_workspace"
+        },
+        {
+          "command": "scopedBuildRunner.watch",
+          "when": "resourceExtname == .dart",
+          "group": "2_workspace"
+        },
+        {
+          "command": "scopedBuildRunner.goToPartFile",
+          "when": "resourceExtname == .dart && config.scopedBuildRunner.showGoToPartFile",
+          "group": "2_workspace"
+        },
+        {
+          "command": "scopedBuildRunner.deleteGenerated",
+          "when": "resourceExtname == .dart && config.scopedBuildRunner.showDeleteGenerated",
+          "group": "2_workspace"
+        },
+        {
+          "command": "scopedBuildRunner.run",
+          "when": "explorerResourceIsFolder",
+          "group": "2_workspace"
+        },
+        {
+          "command": "scopedBuildRunner.watch",
+          "when": "explorerResourceIsFolder",
+          "group": "2_workspace"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc",
+    "watch": "tsc -watch",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.3",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.2",
+    "typescript": "^5.7.3"
+  }
+}
